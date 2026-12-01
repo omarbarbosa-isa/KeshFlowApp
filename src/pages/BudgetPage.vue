@@ -1,24 +1,24 @@
 <template>
   <main class="finance-page">
     <header>
-      <p class="eyebrow">PLANEAMENTO</p>
-      <h1>Orçamento mensal</h1>
-      <p>Defina um limite e acompanhe as despesas do mês.</p>
+      <p class="eyebrow">{{ t('pages.planning') }}</p>
+      <h1>{{ t('pages.monthlyBudget') }}</h1>
+      <p>{{ t('pages.budgetIntro') }}</p>
     </header>
 
     <section class="panel">
-      <h2>Definir orçamento</h2>
+      <h2>{{ t('pages.setBudget') }}</h2>
 
       <form @submit.prevent="save">
         <label>
-          Limite mensal (MT)
+          {{ t('pages.monthlyLimit') }}
           <input
             v-model="amount"
             type="number"
             min="0.01"
             step="0.01"
             required
-            placeholder="Ex.: 10000"
+            :placeholder="t('pages.budgetExample')"
           />
         </label>
 
@@ -32,20 +32,20 @@
     </section>
 
     <section class="panel">
-      <h2>Resumo do mês</h2>
+      <h2>{{ t('pages.monthSummary') }}</h2>
 
       <div class="metric">
-        <span>Orçamento definido</span>
+        <span>{{ t('pages.budgetSet') }}</span>
         <strong>{{ money(finance.budget?.amount || 0) }}</strong>
       </div>
 
       <div class="metric">
-        <span>Despesas realizadas</span>
+        <span>{{ t('pages.spent') }}</span>
         <strong class="expense">{{ money(finance.monthlyExpenses) }}</strong>
       </div>
 
       <div class="metric">
-        <span>Valor disponível</span>
+        <span>{{ t('pages.available') }}</span>
         <strong :class="remaining < 0 ? 'expense' : 'income'">
           {{ money(remaining) }}
         </strong>
@@ -64,23 +64,27 @@
       </p>
 
       <p v-if="finance.budgetExceeded" class="warning">
-        Atenção: ultrapassou o orçamento mensal.
+        {{ t('pages.budgetExceeded') }}
       </p>
 
       <p v-else-if="finance.budget" class="success">
-        Está dentro do orçamento definido.
+        {{ t('pages.withinBudget') }}
       </p>
 
       <p v-else class="muted">
-        Ainda não definiu um orçamento para este mês.
+        {{ t('pages.noBudget') }}
       </p>
     </section>
   </main>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { computed, onMounted, ref } from 'vue'
 import { useFinanceStore } from '@/stores/financeStore'
+
+const { t } = useI18n()
 
 const finance = useFinanceStore()
 

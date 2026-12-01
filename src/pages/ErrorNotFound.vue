@@ -5,7 +5,7 @@
     <div>
       <div style="font-size: 30vh"> 404 </div>
 
-      <div class="text-h2" style="opacity: 0.4"> Oops. Nothing here... </div>
+      <div class="text-h2" style="opacity: 0.4"> {{ t('pages.notFound') }} </div>
 
       <q-btn
         class="q-mt-xl"
@@ -13,9 +13,14 @@
         text-color="blue"
         unelevated
         to="/"
-        label="Go Home"
+        :label="t('pages.goHome')"
         no-caps
       />
     </div>
   </div>
 </template>
+
+<script setup>
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+</script>

@@ -5,7 +5,7 @@
       <button
         class="back-button"
         type="button"
-        aria-label="Voltar"
+        :aria-label="t('pages.back')"
         @click="goBack"
       >
         <q-icon name="arrow_back" size="22px" />
@@ -13,8 +13,8 @@
 
       <div class="header-text">
         <p class="eyebrow">KESHFLOW · CONTA</p>
-        <h1>Perfil</h1>
-        <p class="subtitle">Actualize os seus dados pessoais.</p>
+        <h1>{{ t('pages.profile') }}</h1>
+        <p class="subtitle">{{ t('pages.profileSubtitle') }}</p>
       </div>
     </header>
 
@@ -34,8 +34,8 @@
     <section class="form-card">
       <div class="section-heading">
         <div>
-          <p class="section-label">INFORMAÇÃO PESSOAL</p>
-          <h2>Dados pessoais</h2>
+          <p class="section-label">{{ t('pages.personalInfo') }}</p>
+          <h2>{{ t('pages.personalData') }}</h2>
         </div>
 
         <q-icon name="manage_accounts" size="25px" class="heading-icon" />
@@ -43,12 +43,12 @@
 
       <form @submit.prevent="save">
         <label class="form-field">
-          <span>Nome completo</span>
+          <span>{{ t('pages.fullName') }}</span>
 
           <input
             v-model.trim="form.full_name"
             type="text"
-            placeholder="O seu nome completo"
+            :placeholder="t('pages.yourFullName')"
             maxlength="100"
             autocomplete="name"
             required
@@ -66,12 +66,12 @@
           />
 
           <small>
-            O email está associado à sua conta e não pode ser alterado aqui.
+            {{ t('pages.emailLocked') }}
           </small>
         </label>
 
         <label class="form-field">
-          <span>Telefone</span>
+          <span>{{ t('pages.phone') }}</span>
 
           <input
             v-model.trim="form.phone"
@@ -104,8 +104,8 @@
     <section class="account-card">
       <div class="section-heading">
         <div>
-          <p class="section-label">SEGURANÇA</p>
-          <h2>Conta</h2>
+          <p class="section-label">{{ t('pages.security') }}</p>
+          <h2>{{ t('pages.account') }}</h2>
         </div>
 
         <q-icon name="shield" size="25px" class="heading-icon" />
@@ -117,8 +117,8 @@
         </span>
 
         <span class="action-text">
-          <strong>Definições</strong>
-          <small>Preferências da aplicação</small>
+          <strong>{{ t('pages.settings') }}</strong>
+          <small>{{ t('pages.appPreferences') }}</small>
         </span>
 
         <q-icon name="chevron_right" size="22px" />
@@ -138,24 +138,28 @@
           <strong>
             {{ loggingOut ? 'A terminar sessão...' : 'Terminar sessão' }}
           </strong>
-          <small>Sair da sua conta KeshFlow</small>
+          <small>{{ t('pages.logoutSubtitle') }}</small>
         </span>
 
         <q-icon name="chevron_right" size="22px" />
       </button>
     </section>
 
-    <p class="app-version"> KeshFlow · Gestão financeira pessoal </p>
+    <p class="app-version"> {{ t('pages.appDescription') }} </p>
   </main>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import useSupabase from '@/boot/supabase'
 import { useAuthStore } from '@/stores/authStore'
 import { useFinanceStore } from '@/stores/financeStore'
+
+const { t } = useI18n()
 
 const router = useRouter()
 const authStore = useAuthStore()

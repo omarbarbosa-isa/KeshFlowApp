@@ -226,3 +226,143 @@ a {
   font-size: 15px;
   font-weight: 700;
 }
+
+/* =========================================================
+   KESHFLOW — TEMA ESCURO GLOBAL
+   ========================================================= */
+
+body.body--dark {
+  --kf-background: #171216;
+  --kf-surface: #241b21;
+  --kf-surface-soft: #30232b;
+
+  --kf-text: #f6edf1;
+  --kf-text-muted: #bcaab3;
+  --kf-border: #493640;
+
+  --kf-primary: #b85b70;
+  --kf-primary-dark: #5c2435;
+  --kf-accent: #d17b8e;
+  --kf-terracotta: #d9a07b;
+
+  --kf-income: #d17b8e;
+  --kf-expense: #ef8b91;
+  --kf-warning: #e4a16f;
+
+  background: var(--kf-background);
+  color: var(--kf-text);
+}
+
+/* Fundo principal */
+
+body.body--dark,
+body.body--dark #q-app,
+body.body--dark .q-page,
+body.body--dark .kf-main-layout,
+body.body--dark .kf-main-content,
+body.body--dark .kf-page {
+  background: var(--kf-background) !important;
+  color: var(--kf-text) !important;
+}
+
+/* Cartões */
+
+body.body--dark .q-card,
+body.body--dark .kf-card {
+  background: var(--kf-surface) !important;
+  color: var(--kf-text) !important;
+  border-color: var(--kf-border) !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* Campos de formulário */
+
+body.body--dark .q-field__control,
+body.body--dark .q-field__native,
+body.body--dark .q-field__input,
+body.body--dark .q-field__marginal {
+  color: var(--kf-text) !important;
+}
+
+body.body--dark .q-field--outlined .q-field__control:before {
+  border-color: var(--kf-border) !important;
+}
+
+body.body--dark .q-field--outlined .q-field__control:hover:before {
+  border-color: var(--kf-accent) !important;
+}
+
+/* Menus, listas e caixas de selecção */
+
+body.body--dark .q-menu,
+body.body--dark .q-select__dialog,
+body.body--dark .q-dialog__inner > div,
+body.body--dark .q-list,
+body.body--dark .q-item {
+  background: var(--kf-surface) !important;
+  color: var(--kf-text) !important;
+}
+
+body.body--dark .q-separator {
+  background: var(--kf-border) !important;
+}
+
+/* Navegação inferior */
+
+body.body--dark .kf-bottom-navigation {
+  background: rgba(36, 27, 33, 0.97) !important;
+  border-top-color: var(--kf-border) !important;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.25);
+}
+
+body.body--dark .kf-nav-item {
+  color: var(--kf-text-muted);
+}
+
+body.body--dark .kf-nav-item.active {
+  color: var(--kf-accent);
+}
+
+body.body--dark .kf-nav-add {
+  background: var(--kf-primary);
+  color: #fff;
+}
+
+/* Textos e links */
+
+body.body--dark a {
+  color: var(--kf-accent);
+}
+
+body.body--dark .text-dark {
+  color: var(--kf-text) !important;
+}
+
+body.body--dark .text-grey,
+body.body--dark .text-grey-7,
+body.body--dark .kf-muted {
+  color: var(--kf-text-muted) !important;
+}
+
+/* Superfícies do Dashboard */
+
+body.body--dark .dashboard .quick-navigation {
+  background: var(--kf-surface-soft) !important;
+}
+
+body.body--dark .dashboard .profile-button {
+  color: #fff !important;
+}
+
+/* Evita transições bruscas */
+
+body,
+body .q-card,
+body .q-page,
+body .q-field__control,
+body .kf-bottom-navigation {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}

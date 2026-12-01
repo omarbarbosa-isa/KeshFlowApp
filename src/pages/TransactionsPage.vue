@@ -3,19 +3,19 @@
     <header class="page-header">
       <div>
         <p class="eyebrow">KESHFLOW</p>
-        <h1>Transacções</h1>
-        <p>Organize todas as entradas e saídas do seu dinheiro.</p>
+        <h1>{{ t('pages.transactionsTitle') }}</h1>
+        <p>{{ t('pages.transactionsIntro') }}</p>
       </div>
     </header>
 
     <section class="summary-grid">
       <article class="summary-card income-card">
-        <span>Receitas</span>
+        <span>{{ t('pages.income') }}</span>
         <strong>{{ money(finance.monthlyIncome) }}</strong>
       </article>
 
       <article class="summary-card expense-card">
-        <span>Despesas</span>
+        <span>{{ t('pages.expenses') }}</span>
         <strong>{{ money(finance.monthlyExpenses) }}</strong>
       </article>
     </section>
@@ -25,29 +25,29 @@
 
       <form @submit.prevent="submitTransaction">
         <label>
-          Tipo de movimento
+          {{ t('pages.transactionType') }}
           <select v-model="form.type" required>
-            <option value="income">Receita</option>
-            <option value="expense">Despesa</option>
+            <option value="income">{{ t('pages.incomeType') }}</option>
+            <option value="expense">{{ t('pages.expenseType') }}</option>
           </select>
         </label>
 
         <label>
-          Valor (MT)
+          {{ t('pages.amount') }}
           <input
             v-model="form.amount"
             type="number"
             min="0.01"
             step="0.01"
             required
-            placeholder="Ex.: 1500"
+            :placeholder="t('pages.amountExample')"
           />
         </label>
 
         <label>
-          Categoria
+          {{ t('pages.category') }}
           <select v-model="form.category" required>
-            <option disabled value="">Seleccione</option>
+            <option disabled value="">{{ t('pages.select') }}</option>
             <option
               v-for="category in categories"
               :key="category"
@@ -59,12 +59,12 @@
         </label>
 
         <label>
-          Descrição
+          {{ t('pages.description') }}
           <input
             v-model="form.description"
             type="text"
             maxlength="200"
-            placeholder="Ex.: Salário, transporte..."
+            :placeholder="t('pages.transactionPlaceholder')"
           />
         </label>
 
@@ -85,7 +85,7 @@
             class="secondary-button"
             @click="cancelEdit"
           >
-            Cancelar
+            {{ t('pages.cancel') }}
           </button>
         </div>
       </form>
@@ -96,10 +96,10 @@
 
     <section class="history-section">
       <div class="history-heading">
-        <h2>Histórico</h2>
+        <h2>{{ t('pages.history') }}</h2>
 
         <button type="button" class="refresh-button" @click="refresh">
-          Actualizar
+          {{ t('pages.update') }}
         </button>
       </div>
 
@@ -107,22 +107,22 @@
         <input
           v-model="search"
           type="search"
-          placeholder="Pesquisar movimento..."
+          :placeholder="t('pages.searchTransaction')"
         />
 
         <select v-model="typeFilter">
-          <option value="all">Todos</option>
-          <option value="income">Receitas</option>
-          <option value="expense">Despesas</option>
+          <option value="all">{{ t('pages.all') }}</option>
+          <option value="income">{{ t('pages.income') }}</option>
+          <option value="expense">{{ t('pages.expenses') }}</option>
         </select>
       </div>
 
       <p v-if="finance.loading" class="empty-state">
-        A carregar movimentos...
+        {{ t('pages.loadingTransactions') }}
       </p>
 
       <p v-else-if="filteredTransactions.length === 0" class="empty-state">
-        Não existem movimentos para apresentar.
+        {{ t('pages.noTransactions') }}
       </p>
 
       <article
@@ -150,7 +150,7 @@
 
           <div class="item-actions">
             <button type="button" @click="startEdit(transaction)">
-              Editar
+              {{ t('pages.edit') }}
             </button>
 
             <button
@@ -158,7 +158,7 @@
               class="delete-button"
               @click="removeTransaction(transaction)"
             >
-              Eliminar
+              {{ t('pages.delete') }}
             </button>
           </div>
         </div>
@@ -168,8 +168,12 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useFinanceStore } from '@/stores/financeStore'
+
+const { t } = useI18n()
 
 const finance = useFinanceStore()
 
@@ -273,15 +277,15 @@ async function submitTransaction() {
   try {
     if (editingId.value) {
       await finance.updateTransaction(editingId.value, form)
-      message.value = 'Movimento actualizado com sucesso.'
+      message.value = t('pages.transactionUpdated')
     } else {
       await finance.addTransaction(form)
-      message.value = 'Movimento registado com sucesso.'
+      message.value = t('pages.transactionCreated')
     }
 
     resetForm()
   } catch (error) {
-    pageError.value = error.message || 'Não foi possível guardar o movimento.'
+    pageError.value = error.message || t('pages.transactionSaveError')
   }
 }
 
@@ -297,9 +301,9 @@ async function removeTransaction(transaction) {
 
   try {
     await finance.deleteTransaction(transaction.id)
-    message.value = 'Movimento eliminado.'
+    message.value = t('pages.transactionDeleted')
   } catch (error) {
-    pageError.value = error.message || 'Não foi possível eliminar.'
+    pageError.value = error.message || t('pages.deleteError')
   }
 }
 
@@ -309,7 +313,7 @@ async function refresh() {
   try {
     await finance.fetchTransactions()
   } catch (error) {
-    pageError.value = error.message || 'Erro ao actualizar movimentos.'
+    pageError.value = error.message || t('pages.refreshError')
   }
 }
 

@@ -1,26 +1,26 @@
 <template>
   <main class="finance-page">
     <header>
-      <p class="eyebrow">OBJECTIVOS</p>
-      <h1>Metas de poupança</h1>
-      <p>Transforme os seus planos em objectivos financeiros.</p>
+      <p class="eyebrow">{{ t('pages.objectives') }}</p>
+      <h1>{{ t('pages.savingsGoals') }}</h1>
+      <p>{{ t('pages.savingsIntro') }}</p>
     </header>
 
     <section class="panel">
-      <h2>Nova meta</h2>
+      <h2>{{ t('pages.newGoal') }}</h2>
 
       <form @submit.prevent="createGoal">
         <label>
-          Nome da meta
+          {{ t('pages.goalName') }}
           <input
             v-model="form.title"
             required
-            placeholder="Ex.: Comprar computador"
+            :placeholder="t('pages.goalPlaceholder')"
           />
         </label>
 
         <label>
-          Valor pretendido (MT)
+          {{ t('pages.targetAmount') }}
           <input
             v-model="form.target_amount"
             type="number"
@@ -31,7 +31,7 @@
         </label>
 
         <label>
-          Valor já poupado (MT)
+          {{ t('pages.currentSaved') }}
           <input
             v-model="form.current_amount"
             type="number"
@@ -41,11 +41,11 @@
         </label>
 
         <label>
-          Data prevista
+          {{ t('pages.targetDate') }}
           <input v-model="form.target_date" type="date" />
         </label>
 
-        <button type="submit" :disabled="finance.saving"> Criar meta </button>
+        <button type="submit" :disabled="finance.saving"> {{ t('pages.createGoal') }} </button>
       </form>
 
       <p v-if="message" class="success">{{ message }}</p>
@@ -53,15 +53,15 @@
     </section>
 
     <section class="panel">
-      <h2>Progresso geral</h2>
+      <h2>{{ t('pages.overallProgress') }}</h2>
 
       <div class="metric">
-        <span>Total poupado</span>
+        <span>{{ t('pages.totalSaved') }}</span>
         <strong class="income">{{ money(finance.totalSavings) }}</strong>
       </div>
 
       <div class="metric">
-        <span>Total das metas activas</span>
+        <span>{{ t('pages.activeGoalsTotal') }}</span>
         <strong>{{ money(finance.totalSavingsTarget) }}</strong>
       </div>
 
@@ -76,12 +76,12 @@
     </section>
 
     <section class="goals-section">
-      <h2>As minhas metas</h2>
+      <h2>{{ t('pages.myGoals') }}</h2>
 
-      <p v-if="finance.loading" class="muted">A carregar metas...</p>
+      <p v-if="finance.loading" class="muted">{{ t('pages.loadingGoals') }}</p>
 
       <p v-else-if="finance.savingsGoals.length === 0" class="muted">
-        Ainda não criou nenhuma meta.
+        {{ t('pages.noGoals') }}
       </p>
 
       <article
@@ -109,12 +109,12 @@
         </div>
 
         <div class="metric">
-          <span>Poupado</span>
+          <span>{{ t('pages.saved') }}</span>
           <strong>{{ money(goal.current_amount) }}</strong>
         </div>
 
         <div class="metric">
-          <span>Objectivo</span>
+          <span>{{ t('pages.target') }}</span>
           <strong>{{ money(goal.target_amount) }}</strong>
         </div>
 
@@ -127,7 +127,7 @@
 
         <form class="update-form" @submit.prevent="updateGoal(goal)">
           <label>
-            Actualizar valor poupado (MT)
+            {{ t('pages.updateSavedAmount') }}
             <input
               v-model="goalInputs[goal.id]"
               type="number"
@@ -137,10 +137,10 @@
             />
           </label>
 
-          <button type="submit">Actualizar</button>
+          <button type="submit">{{ t('pages.update') }}</button>
 
           <button type="button" class="delete-button" @click="removeGoal(goal)">
-            Eliminar
+            {{ t('pages.delete') }}
           </button>
         </form>
       </article>
@@ -149,8 +149,12 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { onMounted, reactive, ref } from 'vue'
 import { useFinanceStore } from '@/stores/financeStore'
+
+const { t } = useI18n()
 
 const finance = useFinanceStore()
 
@@ -200,9 +204,9 @@ async function createGoal() {
     form.current_amount = '0'
     form.target_date = ''
 
-    message.value = 'Meta criada com sucesso.'
+    message.value = t('pages.goalCreated')
   } catch (err) {
-    error.value = err.message || 'Não foi possível criar a meta.'
+    error.value = err.message || t('pages.goalCreateError')
   }
 }
 
@@ -213,9 +217,9 @@ async function updateGoal(goal) {
   try {
     await finance.updateSavingsGoal(goal.id, goalInputs[goal.id])
 
-    message.value = 'Meta actualizada.'
+    message.value = t('pages.goalUpdated')
   } catch (err) {
-    error.value = err.message || 'Não foi possível actualizar a meta.'
+    error.value = err.message || t('pages.goalUpdateError')
   }
 }
 
@@ -227,9 +231,9 @@ async function removeGoal(goal) {
   try {
     await finance.deleteSavingsGoal(goal.id)
     delete goalInputs[goal.id]
-    message.value = 'Meta eliminada.'
+    message.value = t('pages.goalDeleted')
   } catch (err) {
-    error.value = err.message || 'Não foi possível eliminar a meta.'
+    error.value = err.message || t('pages.goalDeleteError')
   }
 }
 

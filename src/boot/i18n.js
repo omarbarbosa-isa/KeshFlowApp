@@ -1,14 +1,13 @@
 import { defineBoot } from '#q-app'
-import { createI18n } from 'vue-i18n'
-import messages from '@/i18n'
+import { Dark } from 'quasar'
+import { i18n, setAppLanguage } from '@/i18n'
 
 export default defineBoot(({ app }) => {
-  const i18n = createI18n({
-    locale: 'en-US',
-    globalInjection: true,
-    messages
-  })
+  const savedLanguage = window.localStorage.getItem('keshflow_language') || 'pt'
+  const savedTheme = window.localStorage.getItem('keshflow_theme') || 'light'
 
-  // Set i18n instance on app
+  setAppLanguage(savedLanguage)
+  Dark.set(savedTheme === 'dark')
+
   app.use(i18n)
 })

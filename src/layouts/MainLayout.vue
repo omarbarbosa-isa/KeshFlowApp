@@ -6,14 +6,14 @@
       <router-view />
     </main>
 
-    <nav class="kf-bottom-navigation">
+    <nav class="kf-bottom-navigation" :aria-label="$t('nav.home')">
       <button
         class="kf-nav-item"
         :class="{ active: isActive('dashboard') }"
         @click="navigate('dashboard')"
       >
         <q-icon name="home" size="25px" />
-        <span>Início</span>
+        <span>{{ $t('nav.home') }}</span>
       </button>
 
       <button
@@ -22,12 +22,12 @@
         @click="navigate('statistics')"
       >
         <q-icon name="bar_chart" size="25px" />
-        <span>Estatísticas</span>
+        <span>{{ $t('nav.statistics') }}</span>
       </button>
 
       <button
         class="kf-nav-add"
-        aria-label="Adicionar movimento"
+        :aria-label="$t('nav.add')"
         @click="navigate('transactions')"
       >
         <q-icon name="add" size="30px" />
@@ -39,7 +39,7 @@
         @click="navigate('transactions')"
       >
         <q-icon name="layers" size="25px" />
-        <span>Movimentos</span>
+        <span>{{ $t('nav.transactions') }}</span>
       </button>
 
       <button
@@ -48,7 +48,7 @@
         @click="navigate('profile')"
       >
         <q-icon name="person" size="25px" />
-        <span>Perfil</span>
+        <span>{{ $t('nav.profile') }}</span>
       </button>
     </nav>
   </div>
@@ -58,11 +58,31 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppPageHeader from '@/components/AppPageHeader.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n({ useScope: 'global' })
 
 const route = useRoute()
 const router = useRouter()
 
+const pageTitles = {
+  dashboard: 'nav.home',
+  statistics: 'nav.statistics',
+  transactions: 'nav.transactions',
+  profile: 'nav.profile'
+}
+
 const pageTitle = computed(() => {
+  const titleKey = pageTitles[route.name]
+
+  if (route.meta.titleKey) {
+    return t(route.meta.titleKey)
+  }
+
+  if (titleKey) {
+    return t(titleKey)
+  }
+
   return route.meta.title || 'KeshFlow'
 })
 
@@ -108,7 +128,7 @@ function navigate(name) {
   min-height: 82px;
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
 
-  background: rgba(255, 250, 247, 0.97);
+  background: var(--kf-surface);
   border-top: 1px solid var(--kf-border);
   box-shadow: 0 -5px 20px rgba(79, 21, 32, 0.07);
 }

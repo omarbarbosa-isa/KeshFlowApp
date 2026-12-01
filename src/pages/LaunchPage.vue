@@ -25,13 +25,13 @@
 
           <div class="column items-center q-gutter-y-sm full-width">
             <AuthButton
-              label="Entrar"
+              :label="t('pages.login')"
               variant="primary"
               :to="{ name: 'login' }"
             />
 
             <AuthButton
-              label="Criar Conta"
+              :label="t('pages.createAccount')"
               variant="secondary"
               :to="{ name: 'register' }"
             />
@@ -42,7 +42,7 @@
             class="text-caption text-weight-bold text-teal-10 q-mt-lg"
             style="text-decoration: none"
           >
-            Esqueceu-se da palavra-passe?
+            {{ t('pages.forgotPassword') }}
           </router-link>
         </div>
       </q-page>
@@ -51,9 +51,13 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import AppLogo from '@/components/AppLogo.vue'
 import AuthButton from '@/components/AuthButton.vue'
+
+const { t } = useI18n()
 
 const SPLASH_KEY = 'kesh_splash_seen'
 const showSplash = ref(false)

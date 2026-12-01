@@ -31,7 +31,7 @@
     <!-- NOME COMPLETO -->
     <AuthInput
       v-model="fullName"
-      label="Nome completo"
+      :label="t('pages.fullName')"
       placeholder="Ex.: Omar Barbosa"
       autocomplete="name"
       :rules="nameRules"
@@ -84,7 +84,7 @@
     <div class="column items-center">
       <AuthButton
         type="submit"
-        label="Criar Conta"
+        :label="t('pages.createAccount')"
         variant="primary"
         :loading="authStore.loading"
         :disable="authStore.loading"
@@ -107,6 +107,8 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -115,6 +117,7 @@ import AuthInput from '@/components/AuthInput.vue'
 
 import { useAuthStore } from '@/stores/authStore'
 import { mapAuthError } from '@/utils/authErrors'
+const { t } = useI18n()
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -141,25 +144,25 @@ const nameRules = [
 
 // VALIDAÇÃO DO E-MAIL
 const emailRules = [
-  val => !!val?.trim() || 'Introduza o seu e-mail.',
+  val => !!val?.trim() || t('pages.enterEmail'),
 
   val =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) ||
-    'Introduza um e-mail válido.'
+    t('pages.validEmail')
 ]
 
 // VALIDAÇÃO DA PALAVRA-PASSE
 const passwordRules = [
   val => !!val || 'Introduza uma palavra-passe.',
 
-  val => val.length >= 6 || 'A palavra-passe deve ter pelo menos 6 caracteres.'
+  val => val.length >= 6 || t('pages.passwordLength')
 ]
 
 // VALIDAÇÃO DA CONFIRMAÇÃO
 const confirmPasswordRules = [
   val => !!val || 'Confirme a sua palavra-passe.',
 
-  val => val === password.value || 'As palavras-passe não coincidem.'
+  val => val === password.value || t('pages.passwordMismatch')
 ]
 
 // REGISTAR UTILIZADOR

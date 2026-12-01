@@ -42,14 +42,14 @@
     <div class="column items-center q-mt-md q-gutter-y-sm">
       <AuthButton
         type="submit"
-        label="Enviar E-mail"
+        :label="t('pages.sendEmail')"
         variant="primary"
         :loading="authStore.loading"
         :disable="authStore.loading"
       />
 
       <AuthButton
-        label="Voltar ao Login"
+        :label="t('pages.backToLogin')"
         variant="secondary"
         :to="{ name: 'login' }"
         :disable="authStore.loading"
@@ -59,11 +59,14 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { ref } from 'vue'
 import AuthButton from '@/components/AuthButton.vue'
 import AuthInput from '@/components/AuthInput.vue'
 import { useAuthStore } from '@/stores/authStore'
 import { mapAuthError } from '@/utils/authErrors'
+const { t } = useI18n()
 
 const authStore = useAuthStore()
 
@@ -73,10 +76,10 @@ const errorMessage = ref('')
 const successMessage = ref('')
 
 const emailRules = [
-  val => !!val?.trim() || 'Introduza o seu e-mail.',
+  val => !!val?.trim() || t('pages.enterEmail'),
   val =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) ||
-    'Introduza um e-mail válido.'
+    t('pages.validEmail')
 ]
 
 async function handleReset() {

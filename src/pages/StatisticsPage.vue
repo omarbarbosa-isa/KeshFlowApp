@@ -1,43 +1,43 @@
 <template>
   <main class="page">
     <header>
-      <p class="eyebrow">ANÁLISE FINANCEIRA</p>
+      <p class="eyebrow">{{ t('pages.financialAnalysis') }}</p>
       <h1>Estatísticas</h1>
     </header>
 
     <section class="panel">
       <label>
-        Período
+        {{ t('pages.period') }}
         <select v-model="period">
-          <option value="month">Este mês</option>
-          <option value="week">Esta semana</option>
-          <option value="all">Todo o histórico</option>
+          <option value="month">{{ t('pages.thisMonth') }}</option>
+          <option value="week">{{ t('pages.thisWeek') }}</option>
+          <option value="all">{{ t('pages.allHistory') }}</option>
         </select>
       </label>
 
       <div class="stats-grid">
         <article>
-          <span>Receitas</span>
+          <span>{{ t('pages.income') }}</span>
           <strong class="income">{{ money(income) }}</strong>
         </article>
 
         <article>
-          <span>Despesas</span>
+          <span>{{ t('pages.expenses') }}</span>
           <strong class="expense">{{ money(expenses) }}</strong>
         </article>
 
         <article>
-          <span>Saldo do período</span>
+          <span>{{ t('pages.periodBalance') }}</span>
           <strong>{{ money(income - expenses) }}</strong>
         </article>
       </div>
     </section>
 
     <section class="panel">
-      <h2>Despesas por categoria</h2>
+      <h2>{{ t('pages.expensesByCategory') }}</h2>
 
       <p v-if="categoryTotals.length === 0" class="muted">
-        Não existem despesas neste período.
+        {{ t('pages.noPeriodExpenses') }}
       </p>
 
       <div
@@ -61,8 +61,12 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { computed, onMounted, ref } from 'vue'
 import { useFinanceStore } from '@/stores/financeStore'
+
+const { t } = useI18n()
 
 const finance = useFinanceStore()
 const period = ref('month')

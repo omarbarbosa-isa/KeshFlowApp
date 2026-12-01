@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { Dark, LocalStorage } from 'quasar'
 import useSupabase from '@/boot/supabase'
+import { setAppLanguage } from '@/i18n'
 
 export const useSettingsStore = defineStore('settings', () => {
   const { supabase } = useSupabase()
@@ -17,16 +18,19 @@ export const useSettingsStore = defineStore('settings', () => {
   // Aplicar tema global
   function applyTheme() {
     Dark.set(theme.value === 'dark')
+    window.localStorage.setItem('keshflow_theme', theme.value)
   }
 
   // Guardar moeda localmente
   function applyCurrency() {
-    LocalStorage.set('keshflow_currency', currency.value)
+    window.localStorage.setItem('keshflow_currency', currency.value)
   }
 
   // Guardar idioma localmente
   function applyLanguage() {
     LocalStorage.set('keshflow_language', language.value)
+
+    setAppLanguage(language.value)
 
     if (typeof document !== 'undefined') {
       document.documentElement.lang = language.value
@@ -168,10 +172,19 @@ export const useSettingsStore = defineStore('settings', () => {
   }
 
   // Formatar valores monetários
-  function formatMoney(value) {
-    const locale = language.value === 'en' ? 'en-US' : 'pt-MZ'
 
-    return new Intl.NumberFormat(locale, {
+  function formatMoney(value) {
+    const locales = {
+      pt: 'pt-MZ',
+      en: 'en-US',
+      ts: 'pt-MZ',
+      zu: 'zu-ZA',
+      es: 'es-ES',
+      'zh-CN': 'zh-CN',
+      fr: 'fr-FR'
+    }
+
+    return new Intl.NumberFormat(locales[language.value] || 'pt-MZ', {
       style: 'currency',
       currency: currency.value,
       minimumFractionDigits: 2,

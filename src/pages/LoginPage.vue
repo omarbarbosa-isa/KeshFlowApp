@@ -35,7 +35,7 @@
     <div class="column items-center q-mt-lg q-gutter-y-sm">
       <AuthButton
         type="submit"
-        label="Entrar"
+        :label="t('pages.login')"
         variant="primary"
         :loading="authStore.loading"
         :disable="authStore.loading"
@@ -50,7 +50,7 @@
       </router-link>
 
       <AuthButton
-        label="Criar Conta"
+        :label="t('pages.createAccount')"
         variant="secondary"
         :to="{ name: 'register' }"
         :disable="authStore.loading"
@@ -71,12 +71,15 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AuthButton from '@/components/AuthButton.vue'
 import AuthInput from '@/components/AuthInput.vue'
 import { useAuthStore } from '@/stores/authStore'
 import { mapAuthError } from '@/utils/authErrors'
+const { t } = useI18n()
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -88,15 +91,15 @@ const password = ref('')
 const errorMessage = ref('')
 
 const emailRules = [
-  val => !!val?.trim() || 'Introduza o seu e-mail.',
+  val => !!val?.trim() || t('pages.enterEmail'),
   val =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) ||
-    'Introduza um e-mail válido.'
+    t('pages.validEmail')
 ]
 
 const passwordRules = [
-  val => !!val || 'Introduza a sua palavra-passe.',
-  val => val.length >= 6 || 'A palavra-passe deve ter pelo menos 6 caracteres.'
+  val => !!val || t('pages.enterPassword'),
+  val => val.length >= 6 || t('pages.passwordLength')
 ]
 
 async function handleLogin() {

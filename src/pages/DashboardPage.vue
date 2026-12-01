@@ -2,16 +2,15 @@
   <main class="dashboard">
     <header class="hero">
       <div class="hero-content">
-        <p class="welcome">Bem-vindo à KeshFlow</p>
+        <p class="welcome">{{ t('pages.welcome') }}</p>
         <h1>Olá, {{ userName }}</h1>
-        <p>Organize o seu dinheiro com inteligência.</p>
+        <p>{{ t('pages.tagline') }}</p>
       </div>
 
-      <!-- Botão de perfil com fotografia -->
       <button
         class="profile-button"
         @click="go('profile')"
-        aria-label="Perfil"
+        :aria-label="t('pages.profile')"
         type="button"
       >
         <img
@@ -20,7 +19,6 @@
           alt="Fotografia do utilizador"
           class="profile-photo"
         />
-
         <span v-else class="profile-avatar">
           {{ userInitials }}
         </span>
@@ -29,14 +27,12 @@
 
     <section v-if="finance.error" class="error-panel">
       <p>{{ finance.error }}</p>
-      <button @click="loadDashboard">Tentar novamente</button>
+      <button @click="loadDashboard">{{ t('pages.retry') }}</button>
     </section>
 
-    <!-- Saldo principal -->
     <section class="balance-card">
       <div class="balance-heading">
-        <span>Saldo total</span>
-
+        <span>{{ t('pages.totalBalance') }}</span>
         <button class="eye-button" @click="hideBalance = !hideBalance">
           {{ hideBalance ? 'Mostrar' : 'Ocultar' }}
         </button>
@@ -50,41 +46,35 @@
 
       <div class="monthly-summary">
         <div>
-          <span>Receitas deste mês</span>
+          <span>{{ t('pages.monthIncome') }}</span>
           <strong>{{ money(finance.monthlyIncome) }}</strong>
         </div>
 
         <div>
-          <span>Despesas deste mês</span>
+          <span>{{ t('pages.monthExpenses') }}</span>
           <strong>{{ money(finance.monthlyExpenses) }}</strong>
         </div>
       </div>
     </section>
 
-    <!-- Receitas e despesas -->
     <section class="totals-grid">
       <article class="total-card">
         <div class="total-icon income-icon">↙</div>
-        <span>Receitas</span>
-        <strong class="income">
-          {{ money(finance.totalIncome) }}
-        </strong>
+        <span>{{ t('pages.income') }}</span>
+        <strong class="income">{{ money(finance.totalIncome) }}</strong>
       </article>
 
       <article class="total-card">
         <div class="total-icon expense-icon">↗</div>
-        <span>Despesas</span>
-        <strong class="expense">
-          {{ money(finance.totalExpenses) }}
-        </strong>
+        <span>{{ t('pages.expenses') }}</span>
+        <strong class="expense">{{ money(finance.totalExpenses) }}</strong>
       </article>
     </section>
 
-    <!-- Orçamento mensal -->
     <section class="panel">
       <div class="panel-heading">
-        <h2>Orçamento mensal</h2>
-        <button class="icon-button" @click="go('budget')"> ⌂ </button>
+        <h2>{{ t('pages.monthlyBudget') }}</h2>
+        <button class="icon-button" @click="go('budget')">⌂</button>
       </div>
 
       <template v-if="finance.budget">
@@ -95,9 +85,7 @@
 
         <div class="metric">
           <span>Gasto este mês</span>
-          <strong class="expense">
-            {{ money(finance.monthlyExpenses) }}
-          </strong>
+          <strong class="expense">{{ money(finance.monthlyExpenses) }}</strong>
         </div>
 
         <div class="progress-track">
@@ -109,9 +97,8 @@
         </div>
 
         <p v-if="finance.budgetExceeded" class="warning">
-          Ultrapassou o orçamento mensal.
+          {{ t('pages.overBudget') }}
         </p>
-
         <p v-else class="muted">
           {{ finance.budgetPercentage.toFixed(1) }}% do orçamento utilizado.
         </p>
@@ -126,27 +113,21 @@
       </button>
     </section>
 
-    <!-- Metas de poupança -->
     <section class="panel">
       <div class="panel-heading">
         <h2>Meta de poupança</h2>
-
-        <button class="icon-button" @click="go('savings')"> ◆ </button>
+        <button class="icon-button" @click="go('savings')">◆</button>
       </div>
 
       <template v-if="finance.savingsGoals.length">
         <div class="metric">
           <span>Total poupado</span>
-          <strong class="income">
-            {{ money(finance.totalSavings) }}
-          </strong>
+          <strong class="income">{{ money(finance.totalSavings) }}</strong>
         </div>
 
         <div class="metric">
           <span>Objectivo total</span>
-          <strong>
-            {{ money(finance.totalSavingsTarget) }}
-          </strong>
+          <strong>{{ money(finance.totalSavingsTarget) }}</strong>
         </div>
 
         <div class="progress-track">
@@ -170,11 +151,9 @@
       </button>
     </section>
 
-    <!-- Movimentos recentes -->
     <section class="panel">
       <div class="panel-heading">
         <h2>Movimentos recentes</h2>
-
         <button class="text-button" @click="go('transactions')">
           Ver todos
         </button>
@@ -196,10 +175,7 @@
         </div>
 
         <div class="recent-description">
-          <strong>
-            {{ transaction.description || transaction.category }}
-          </strong>
-
+          <strong>{{ transaction.description || transaction.category }}</strong>
           <span>{{ transaction.category }}</span>
         </div>
 
@@ -213,25 +189,24 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-
 import { useAuthStore } from '@/stores/authStore'
 import { useFinanceStore } from '@/stores/financeStore'
 import { useSettingsStore } from '@/stores/settingsStore'
 
-const router = useRouter()
+const { t } = useI18n()
 
+const router = useRouter()
 const authStore = useAuthStore()
 const finance = useFinanceStore()
 const settings = useSettingsStore()
-
 const hideBalance = ref(false)
 
-// Fotografia do utilizador
 const userPhoto = computed(() => {
   const user = authStore.user
-
   return (
     user?.user_metadata?.avatar_url ||
     user?.user_metadata?.picture ||
@@ -241,7 +216,6 @@ const userPhoto = computed(() => {
   )
 })
 
-// Iniciais caso não exista fotografia
 const userInitials = computed(() => {
   const name =
     finance.profile?.full_name ||
@@ -258,7 +232,6 @@ const userInitials = computed(() => {
     .join('')
 })
 
-// Nome do utilizador
 const userName = computed(() => {
   return (
     finance.profile?.full_name ||
@@ -267,10 +240,8 @@ const userName = computed(() => {
   )
 })
 
-// Formatação da moeda e idioma
 function money(value) {
   const locale = settings.language === 'en' ? 'en-US' : 'pt-MZ'
-
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: settings.currency,
@@ -279,12 +250,10 @@ function money(value) {
   }).format(Number(value || 0))
 }
 
-// Navegação
 function go(name) {
   router.push({ name })
 }
 
-// Carregar dados do Dashboard
 async function loadDashboard() {
   try {
     await finance.loadAll()
@@ -329,7 +298,6 @@ onMounted(loadDashboard)
   margin-bottom: 0;
 }
 
-/* Fotografia do perfil */
 .profile-button {
   width: 58px;
   height: 58px;
@@ -364,7 +332,6 @@ onMounted(loadDashboard)
   height: 100%;
 }
 
-/* Saldo */
 .balance-card {
   padding: 25px;
   margin-bottom: 20px;
@@ -413,7 +380,6 @@ onMounted(loadDashboard)
   font-size: 13px;
 }
 
-/* Receitas e despesas */
 .totals-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -466,7 +432,6 @@ onMounted(loadDashboard)
   color: #d34b57;
 }
 
-/* Painéis */
 .panel {
   margin-bottom: 20px;
 }
@@ -504,7 +469,6 @@ onMounted(loadDashboard)
   color: #788782;
 }
 
-/* Barras de progresso */
 .progress-track {
   height: 12px;
   margin-top: 18px;
@@ -536,7 +500,6 @@ onMounted(loadDashboard)
   cursor: pointer;
 }
 
-/* Movimentos recentes */
 .recent-item {
   display: flex;
   align-items: center;
@@ -574,7 +537,6 @@ onMounted(loadDashboard)
   font-size: 12px;
 }
 
-/* Navegação rápida */
 .quick-navigation {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -600,7 +562,6 @@ onMounted(loadDashboard)
   font-weight: 700;
 }
 
-/* Erros */
 .error-panel {
   padding: 16px;
   margin-bottom: 18px;
@@ -617,7 +578,6 @@ onMounted(loadDashboard)
   cursor: pointer;
 }
 
-/* Responsividade */
 @media (max-width: 600px) {
   .dashboard {
     padding: 0 14px 35px;
