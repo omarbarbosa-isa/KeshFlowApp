@@ -1,1 +1,228 @@
-// app global css
+/* =========================================================
+   KESHFLOW — IDENTIDADE VISUAL
+   Vermelho vinho | Terracota | Creme
+   ========================================================= */
+
+:root {
+  --kf-primary: #701f2b;
+  --kf-primary-dark: #4f1520;
+  --kf-accent: #a33a45;
+  --kf-terracotta: #d9a07b;
+
+  --kf-background: #f9f1ed;
+  --kf-surface: #fffaf7;
+  --kf-surface-soft: #f2e3dc;
+
+  --kf-text: #342329;
+  --kf-text-muted: #9a8178;
+  --kf-border: #e8d8d1;
+
+  --kf-income: #701f2b;
+  --kf-expense: #a33a45;
+  --kf-warning: #c4774e;
+
+  --kf-radius-card: 24px;
+  --kf-radius-button: 16px;
+
+  --q-primary: #701f2b;
+  --q-secondary: #d9a07b;
+  --q-accent: #a33a45;
+  --q-positive: #701f2b;
+  --q-negative: #a33a45;
+  --q-warning: #c4774e;
+}
+
+/* Base */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#q-app {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--kf-background);
+  color: var(--kf-text);
+  font-family: Roboto, Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: var(--kf-primary);
+}
+
+/* Fundo e superfícies */
+
+.q-page {
+  background: var(--kf-background);
+}
+
+.q-card {
+  color: var(--kf-text);
+  background: var(--kf-surface);
+  border: 1px solid var(--kf-border);
+  border-radius: var(--kf-radius-card);
+  box-shadow: 0 5px 18px rgba(79, 21, 32, 0.06);
+}
+
+/* Botões Quasar */
+
+.q-btn {
+  border-radius: var(--kf-radius-button);
+}
+
+.q-btn.bg-primary {
+  background: var(--kf-primary) !important;
+}
+
+.q-btn.text-primary {
+  color: var(--kf-primary) !important;
+}
+
+/* Estados financeiros */
+
+.text-positive {
+  color: var(--kf-income) !important;
+}
+
+.text-negative {
+  color: var(--kf-expense) !important;
+}
+
+.bg-positive {
+  background: var(--kf-income) !important;
+}
+
+.bg-negative {
+  background: var(--kf-expense) !important;
+}
+
+/* Classes globais KeshFlow */
+
+.kf-page {
+  min-height: 100vh;
+  background: var(--kf-background);
+  color: var(--kf-text);
+}
+
+.kf-card {
+  background: var(--kf-surface);
+  border: 1px solid var(--kf-border);
+  border-radius: var(--kf-radius-card);
+}
+
+.kf-primary {
+  color: var(--kf-primary);
+}
+
+.kf-expense {
+  color: var(--kf-expense);
+}
+
+.kf-income {
+  color: var(--kf-income);
+}
+
+.kf-muted {
+  color: var(--kf-text-muted);
+}
+
+/* Dashboard: substitui a antiga paleta verde */
+
+.dashboard .hero {
+  background: linear-gradient(
+    135deg,
+    var(--kf-primary-dark),
+    var(--kf-primary)
+  ) !important;
+  color: var(--kf-surface) !important;
+}
+
+.dashboard .balance-card {
+  background: linear-gradient(
+    135deg,
+    var(--kf-primary),
+    var(--kf-accent)
+  ) !important;
+  color: var(--kf-surface) !important;
+}
+
+.dashboard .profile-button {
+  color: var(--kf-primary) !important;
+}
+
+.dashboard .income,
+.dashboard .income-icon {
+  color: var(--kf-income) !important;
+}
+
+.dashboard .expense,
+.dashboard .expense-icon {
+  color: var(--kf-expense) !important;
+}
+
+.dashboard .progress-fill {
+  background: var(--kf-primary) !important;
+}
+
+.dashboard .progress-fill.exceeded {
+  background: var(--kf-expense) !important;
+}
+
+.dashboard .quick-navigation {
+  background: var(--kf-surface-soft) !important;
+}
+
+.dashboard .quick-navigation button {
+  color: var(--kf-primary) !important;
+}
+
+.dashboard .text-button,
+.dashboard .icon-button {
+  color: var(--kf-primary) !important;
+}
+
+/* Transições suaves */
+
+.q-card,
+.q-btn,
+.kf-card {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+.profile-button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #7b263a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-avatar {
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}

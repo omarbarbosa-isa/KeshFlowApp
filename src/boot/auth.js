@@ -1,25 +1,38 @@
 import { defineBoot } from '#q-app'
-import { useAuthStore } from '../stores/authStore.js'
+import { useAuthStore } from '@/stores/authStore'
+import { useSettingsStore } from '@/stores/settingsStore'
+
+const settingsStore = useSettingsStore()
+await settingsStore.loadSettings()
 
 export default defineBoot(async ({ store, router }) => {
   const authStore = useAuthStore(store)
 
-  // Restaurar sessão ao iniciar
+  // Inicializar e verificar a sessão existente.
   await authStore.initialize()
 
+  // A aplicação deve começar sem sessão activa.
+  if (authStore.isAuthenticated) {
+    await authStore.logout()
+  }
+
+  // Proteger as páginas privadas.
   router.beforeEach(to => {
-    // Rotas privadas
     if (to.meta.requiresAuth && !authStore.isAuthenticated) {
       return {
         name: 'login',
-        query: { redirect: to.fullPath }
+        query: {
+          redirect: to.fullPath
+        }
       }
     }
 
-    // Login e registo não são necessários
-    // para utilizadores autenticados
     if (to.meta.guestOnly && authStore.isAuthenticated) {
-      return { name: 'dashboard' }
+      return {
+        name: 'dashboard'
+      }
     }
+
+    return true
   })
 })
